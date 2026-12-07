@@ -2,6 +2,15 @@
 
 _Only customer-relevant changes are listed. Internal refactoring, tests and housekeeping are omitted._
 
+## 1.3.1
+
+### Improved
+- If the module cannot find your back office folder, the button opens your shop instead of a broken link
+
+### Fixed
+- The "a customer asked a question" e-mail now links to your back office. The button that should open the module's configuration page had no address in front of it, so it did nothing. It now opens the configuration page of the module in your back office; if you are not signed in you are asked to sign in first, and PrestaShop asks you to confirm the link once
+- The French version of the e-mails ships with the module. Until now it existed only on shops where it had been created by hand. The shopper's "your question has been answered" e-mail is also available in French
+
 ## 1.3.0
 
 ### New
@@ -18,12 +27,3 @@ _Only customer-relevant changes are listed. Internal refactoring, tests and hous
 
 ### New
 - The configuration page links to the free MEG Venture Updates module, which installs updates for this module in one click. The line is hidden once that module is installed
-
-## 1.2.2
-
-### Fixed
-- Configure writes (settings, entry save/delete/toggle) require POST. A GET carrying `submitMegFaq*` no longer mutates FAQ data or settings (CWE-352)
-- The ask form cannot be used to flood the shop's own mail any more. The limit on questions per hour counts one e-mail address, and the address is a field in the form, so a script that changed it on every send was never limited by it - and every send made the shop e-mail the merchant. The notification is now capped at twenty an hour for the whole shop. Every question is still stored, still unpublished, and still counted by the badge on the Questions tab; only the mail about it stops, and only for the rest of that hour (CWE-770)
-- An employee who may only view the back office can no longer change this module. PrestaShop opens a module's configure page on View permission alone and then asks the module nothing, so a read-only profile could delete entries, publish an unanswered question, or rewrite the settings. Writes from a profile whose Modules permission says it may not edit are now refused (CWE-862)
-- A question can only be about a product this shop sells. On a multistore installation the ask form's product id was checked for existence but not for which shop it belonged to, so a question about another shop's product could be posted into this shop's queue - and the merchant's notification then named a product they have never sold (CWE-639)
-- The two files that were missing the "refuse a direct request" guard every other PHP file in the module carries have it back
