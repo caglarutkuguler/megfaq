@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.3.1
+
+### Fixed
+
+- **The "a customer asked a question" e-mail now links to your back office.** The
+  button that should open the module's configuration page had no address in front
+  of it, so it did nothing. It now opens the configuration page of the module in
+  your back office; if you are not signed in you are asked to sign in first, and
+  PrestaShop asks you to confirm the link once.
+- **The French version of the e-mails ships with the module.** Until now it
+  existed only on shops where it had been created by hand. The shopper's "your
+  question has been answered" e-mail is also available in French.
+
+### Changed
+
+- If the module cannot find your back office folder, the button opens your shop
+  instead of a broken link.
 ## 1.3.0
 
 ### Added

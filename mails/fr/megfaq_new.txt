@@ -1,0 +1,13 @@
+Un client a posé une question
+
+{asked_by} a posé une question sur {product} :
+
+  {question}
+
+Elle est en attente dans la file de modération. Rien n'est publié tant que vous
+n'avez pas rédigé la réponse.
+
+Répondre à la question : {answer_url}
+
+--
+Envoyé par le module FAQ produit et questions clients.

@@ -44,6 +44,7 @@ if (!interface_exists('WidgetInterface', false)
 
 require_once __DIR__ . '/classes/MegFaqValidator.php';
 require_once __DIR__ . '/classes/MegFaqEntry.php';
+require_once __DIR__ . '/classes/MegFaqAdminUrl.php';
 
 use PrestaShop\PrestaShop\Core\Module\WidgetInterface;
 
@@ -131,7 +132,7 @@ class MegFaq extends Module implements WidgetInterface
     {
         $this->name = 'megfaq';
         $this->tab = 'front_office_features';
-        $this->version = '1.3.0';
+        $this->version = '1.3.1';
         $this->author = 'MEG Venture';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -902,11 +903,35 @@ class MegFaq extends Module implements WidgetInterface
             '{product}' => ($product && Validate::isLoadedObject($product))
                 ? $product->name
                 : $this->l('No particular product'),
-            '{answer_url}' => $this->context->link->getAdminLink('AdminModules', true)
-                . '&configure=' . $this->name,
+            '{answer_url}' => $this->getConfigureUrl(),
         ]);
     }
 
+    /**
+     * Address of this module's configuration page for the notification mail.
+     *
+     * Link::getAdminLink() returns an empty string on the storefront, which is
+     * where the new-question mail is sent from, so it is only used when the back
+     * office is loaded. See MegFaqAdminUrl.
+     *
+     * @return string
+     */
+    private function getConfigureUrl()
+    {
+        if (defined('_PS_ADMIN_DIR_')) {
+            $link = (string) $this->context->link->getAdminLink('AdminModules', true);
+            if ($link !== '') {
+                return $link . '&configure=' . $this->name;
+            }
+        }
+
+        return MegFaqAdminUrl::build(
+            Tools::getShopDomainSsl(true),
+            __PS_BASE_URI__,
+            MegFaqAdminUrl::findAdminDirectory(_PS_ROOT_DIR_),
+            $this->name
+        );
+    }
     /**
      * Whether this shop has any notification mail left this hour.
      *

@@ -1,0 +1,16 @@
+Votre question a reçu une réponse
+
+Bonjour {name},
+
+Vous avez demandé :
+
+  {question}
+
+Notre réponse :
+
+  {answer}
+
+Voir sur la page : {product_url}
+
+--
+Envoyé par le module FAQ produit et questions clients.
