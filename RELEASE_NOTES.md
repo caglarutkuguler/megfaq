@@ -2,6 +2,15 @@
 
 _Only customer-relevant changes are listed. Internal refactoring, tests and housekeeping are omitted._
 
+## 1.3.2
+
+### Improved
+- The "Ask a question" form looks like the rest of your shop. Fields, the consent box and the button use the theme's own styles (form-control, form-check, btn btn-primary) on Classic, Hummingbird and their child themes, and the FAQ page search box is the theme's input too. The module no longer sets its own grey background, borders or focus outline
+- Mistakes are shown where they are. Each field is checked before the question is sent; the message appears right under the field, is announced to screen readers and moves the focus to the first field to correct. Required fields carry an asterisk
+- Easier to fill in. The e-mail field opens the e-mail keyboard on phones, name and e-mail tell the browser what they hold, and for a signed-in customer they are filled in by the browser from the shop's customer data, so the product page itself carries no personal data and stays safe to cache
+- One click, one question. The send button shows "Sending..." and is locked once the form is sent
+- Controls are at least 44 px high; the update clears compiled templates and the combined CSS/JS cache
+
 ## 1.3.1
 
 ### Improved
@@ -22,8 +31,3 @@ _Only customer-relevant changes are listed. Internal refactoring, tests and hous
 ### Fixed
 - Entries with no shop association were invisible. Every storefront query joins the shop association, so an entry saved without a row there never appeared. The upgrade gives each such entry a row for the default shop. If some of those entries are published, they will now show on the storefront
 - On a multistore, the form could never put one entry in more than one shop: the shop list was read but nothing set it
-
-## 1.2.3
-
-### New
-- The configuration page links to the free MEG Venture Updates module, which installs updates for this module in one click. The line is hidden once that module is installed
