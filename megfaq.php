@@ -132,7 +132,7 @@ class MegFaq extends Module implements WidgetInterface
     {
         $this->name = 'megfaq';
         $this->tab = 'front_office_features';
-        $this->version = '1.3.1';
+        $this->version = '1.3.2';
         $this->author = 'MEG Venture';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -472,6 +472,12 @@ class MegFaq extends Module implements WidgetInterface
             'megfaq-front',
             'modules/' . $this->name . '/views/css/front.css',
             ['media' => 'all', 'priority' => 150, 'version' => $this->version]
+        );
+
+        $this->context->controller->registerJavascript(
+            'megfaq-formcheck',
+            'modules/' . $this->name . '/views/js/formcheck.js',
+            ['position' => 'bottom', 'priority' => 149, 'version' => $this->version]
         );
 
         $this->context->controller->registerJavascript(

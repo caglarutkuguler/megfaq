@@ -53,7 +53,15 @@
                 {l s='We answer here on this page, so the next person with your question finds it too.' mod='megfaq'}
             </p>
 
-            <form method="post" action="{$mf_ask_url|escape:'html':'UTF-8'}" class="megfaq__form">
+            {* Theme form classes; views/js/front.js checks each field before sending and
+               shows the message under it. Name and e-mail of a signed-in customer are
+               filled in by the browser from prestashop.customer, so this cacheable
+               product block carries no personal data. *}
+            <form method="post" action="{$mf_ask_url|escape:'html':'UTF-8'}" class="megfaq__form" novalidate
+                  data-msg-required="{l s='This field is required.' mod='megfaq'}"
+                  data-msg-email="{l s='Please enter a valid e-mail address.' mod='megfaq'}"
+                  data-msg-consent="{l s='Please tick this box to continue.' mod='megfaq'}"
+                  data-msg-sending="{l s='Sending...' mod='megfaq'}">
                 <input type="hidden" name="id_product" value="{$mf_id_product|intval}">
                 <input type="hidden" name="token" value="{$mf_ask_token|escape:'html':'UTF-8'}">
 
@@ -65,34 +73,36 @@
                     <input type="text" id="mf_website" name="mf_website" value="" tabindex="-1" autocomplete="off">
                 </p>
 
-                <div class="megfaq__row">
-                    <label for="mf_name">{l s='Your name' mod='megfaq'}</label>
-                    <input type="text" id="mf_name" name="mf_name" required
-                           maxlength="60" value="{$mf_prefill.name|escape:'html':'UTF-8'}">
+                <div class="megfaq__row form-group">
+                    <label class="form-control-label form-label" for="mf_name">{l s='Your name' mod='megfaq'} <span class="megfaq__req" aria-hidden="true">*</span></label>
+                    <input class="form-control" type="text" id="mf_name" name="mf_name" required
+                           maxlength="60" autocomplete="name" data-fc-prefill="name">
                 </div>
 
-                <div class="megfaq__row">
-                    <label for="mf_email">{l s='Your e-mail' mod='megfaq'}</label>
-                    <input type="email" id="mf_email" name="mf_email" required
-                           maxlength="128" value="{$mf_prefill.email|escape:'html':'UTF-8'}">
-                    <small>{l s='Only used to let you know when we answer. It is never shown on the page.' mod='megfaq'}</small>
+                <div class="megfaq__row form-group">
+                    <label class="form-control-label form-label" for="mf_email">{l s='Your e-mail' mod='megfaq'} <span class="megfaq__req" aria-hidden="true">*</span></label>
+                    <input class="form-control" type="email" id="mf_email" name="mf_email" required
+                           maxlength="128" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"
+                           data-fc-prefill="email" aria-describedby="mf_email_help">
+                    <small class="form-text" id="mf_email_help">{l s='Only used to let you know when we answer. It is never shown on the page.' mod='megfaq'}</small>
                 </div>
 
-                <div class="megfaq__row">
-                    <label for="mf_question">{l s='Your question' mod='megfaq'}</label>
-                    <textarea id="mf_question" name="mf_question" rows="3" required maxlength="500"></textarea>
+                <div class="megfaq__row form-group">
+                    <label class="form-control-label form-label" for="mf_question">{l s='Your question' mod='megfaq'} <span class="megfaq__req" aria-hidden="true">*</span></label>
+                    <textarea class="form-control" id="mf_question" name="mf_question" rows="3" required maxlength="500"></textarea>
                 </div>
 
                 {if $mf_consent}
-                    <p class="megfaq__consent">
-                        <label>
-                            <input type="checkbox" name="mf_consent" value="1" required>
+                    <div class="megfaq__consent form-check">
+                        <input class="form-check-input" type="checkbox" id="mf_consent" name="mf_consent" value="1" required>
+                        <label class="form-check-label" for="mf_consent">
                             {l s='I have read and accept' mod='megfaq'}
                             <a href="{$mf_consent.url|escape:'html':'UTF-8'}" target="_blank" rel="noopener">
                                 {$mf_consent.text|escape:'html':'UTF-8'}
                             </a>
+                            <span class="megfaq__req" aria-hidden="true">*</span>
                         </label>
-                    </p>
+                    </div>
                 {/if}
 
                 <button type="submit" class="btn btn-primary megfaq__submit">

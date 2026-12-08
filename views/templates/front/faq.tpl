@@ -41,7 +41,7 @@
                         <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
                         <path d="M15.5 15.5 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                     </svg>
-                    <input type="search" class="megfaq__search-input" id="megfaq-q" name="q"
+                    <input type="search" class="megfaq__search-input form-control" id="megfaq-q" name="q"
                            value="{$mf_query|escape:'html':'UTF-8'}"
                            placeholder="{l s='Type a word, a product name or a question' mod='megfaq'}"
                            maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false">

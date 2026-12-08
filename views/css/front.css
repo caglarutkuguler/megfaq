@@ -79,55 +79,58 @@
 
 /* ------------------------------------------------------------- ask a question */
 
+/* Fields are the theme's form-control / form-check: colours, borders, fonts and
+   the focus ring come from the theme. Layout only here, in em/px (Classic sets
+   the root font size to 10px). */
 .megfaq__ask {
-    margin-top: 2rem;
-    padding: 1.25rem 1.25rem 1.5rem;
-    background: #fafafa;
-    border: 1px solid #ebebeb;
+    margin-top: 32px;
+    padding: 20px 20px 24px;
+    border: 1px solid rgba(0, 0, 0, .1);
 }
 
 .megfaq__ask-heading {
-    margin: 0 0 .35rem;
-    font-size: 1.05rem;
+    margin: 0 0 6px;
+    font-size: 1.15em;
 }
 
 .megfaq__ask-lead {
-    margin: 0 0 1rem;
+    margin: 0 0 16px;
     opacity: .75;
 }
 
 .megfaq__row {
-    margin-bottom: .85rem;
+    margin-bottom: 14px;
 }
 
-.megfaq__row label {
+.megfaq__row > label {
     display: block;
-    margin-bottom: .3rem;
+    margin-bottom: 4px;
     font-weight: 600;
+    text-align: start;
 }
 
-.megfaq__row input,
-.megfaq__row textarea {
+.megfaq__row .form-control {
     width: 100%;
-    max-width: 32rem;
-    padding: .5rem .65rem;
-    border: 1px solid #d6d6d6;
-    background: #fff;
+    max-width: 520px;
 }
 
-.megfaq__row textarea {
-    max-width: 44rem;
+.megfaq__row textarea.form-control {
+    max-width: 700px;
     resize: vertical;
 }
 
 .megfaq__row small {
     display: block;
-    margin-top: .3rem;
+    margin-top: 4px;
     opacity: .7;
 }
 
+.megfaq__req {
+    color: var(--bs-danger, #dc3545);
+}
+
 .megfaq__consent {
-    margin: 0 0 1rem;
+    margin: 0 0 16px;
 }
 
 /* Off-screen rather than hidden: a person never reaches it, a script fills it. */
@@ -198,27 +201,18 @@
     pointer-events: none;
 }
 
-.megfaq__search-input {
+/* The search field is the theme's form-control; only the room for the icon and
+   the clear button is set here. */
+.megfaq__search-input.form-control {
     display: block;
     width: 100%;
+    min-height: 48px;
     box-sizing: border-box;
     margin: 0;
-    padding: .85rem 3.1rem .85rem 3rem;
-    font: inherit;
-    font-size: 1.05rem;
-    line-height: 1.4;
-    color: inherit;
-    background: var(--megfaq-surface);
-    border: 1px solid var(--megfaq-line);
-    border-radius: var(--megfaq-radius);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+    padding-left: 44px;
+    padding-right: 48px;
     -webkit-appearance: none;
     appearance: none;
-}
-
-.megfaq__search-input:focus {
-    outline: 2px solid var(--megfaq-accent);
-    outline-offset: 1px;
 }
 
 /* The browser's own clear control on a search field: ours sits in the same
@@ -404,5 +398,101 @@
 @media (prefers-reduced-motion: reduce) {
     .megfaq__group-title::before {
         transition: none;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * Storefront form: layout only. Colours, borders, fonts and the focus ring
+ * come from the theme's own .form-control / .btn / .form-check rules (Classic,
+ * Hummingbird and their children). The only colour set here is the error
+ * colour, taken from the theme's --bs-danger when it defines one.
+ * Sizes are in em/px, not rem: Classic sets the root font size to 10px.
+ * ------------------------------------------------------------------------- */
+.megfaq__form label,
+.megfaq__form .form-control-label,
+.megfaq__form .form-label {
+    text-align: start;
+}
+
+.megfaq__form .form-control,
+.megfaq__form .form-select,
+.megfaq__form .btn {
+    min-height: 44px;
+}
+
+.megfaq__form textarea.form-control {
+    min-height: 88px;
+}
+
+.megfaq__form .megfaq-req {
+    color: var(--bs-danger, #dc3545);
+}
+
+.megfaq__form .form-check {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: .5em;
+    min-height: 44px;
+    margin: 0;
+    padding: .5em 0 0;
+}
+
+.megfaq__form .form-check .form-check-input {
+    position: static;
+    float: none;
+    flex: 0 0 auto;
+    width: 1.25em;
+    height: 1.25em;
+    margin: .1em 0 0;
+    cursor: pointer;
+}
+
+.megfaq__form .form-check .form-check-label {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.megfaq__form .form-control[aria-invalid="true"],
+.megfaq__form .form-select[aria-invalid="true"] {
+    border-color: var(--bs-danger, #dc3545);
+}
+
+.megfaq-error {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    font-size: .875em;
+    color: var(--bs-danger, #dc3545);
+}
+
+.megfaq-error[hidden] {
+    display: none;
+}
+
+.megfaq-spinner {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -.15em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: megfaq-spin .7s linear infinite;
+}
+
+@keyframes megfaq-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .megfaq-spinner {
+        animation-duration: 2s;
     }
 }

@@ -293,3 +293,7 @@ $_MODULE['<{megfaq}prestashop>megfaq_c877d452adfbfa6bff265b2a2b7e7f46'] = 'Eintr
 $_MODULE['<{megfaq}prestashop>configure_12a521af593422cd508f7707662c9eb2'] = 'Shops';
 $_MODULE['<{megfaq}prestashop>configure_a3948f4602c789c1560a79b65d6c192e'] = 'Der Eintrag wird in jedem angekreuzten Shop angezeigt.';
 $_MODULE['<{megfaq}prestashop>configure_728f3a0ecfc8a6941545791076d8c595'] = 'Diesen Eintrag aus den Shops dieser Auswahl entfernen? Er bleibt in den anderen Shops, zu denen er gehört.';
+$_MODULE['<{megfaq}prestashop>product-faq_9303c9bd4f8178680dc382adbfcd62af'] = 'Dieses Feld ist erforderlich.';
+$_MODULE['<{megfaq}prestashop>product-faq_811723481ba2a6e389327dc8ca4852ef'] = 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+$_MODULE['<{megfaq}prestashop>product-faq_a5626c456f39caae4c672dd10f522593'] = 'Bitte setzen Sie hier ein Häkchen, um fortzufahren.';
+$_MODULE['<{megfaq}prestashop>product-faq_7b0fee4d957f4ffc0ed5abdd184062b7'] = 'Wird gesendet...';

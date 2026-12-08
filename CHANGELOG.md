@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.2
+
+### Changed
+
+- **The "Ask a question" form looks like the rest of your shop.** Fields, the consent box and the button use the theme's own styles (form-control, form-check, btn btn-primary) on Classic, Hummingbird and their child themes, and the FAQ page search box is the theme's input too. The module no longer sets its own grey background, borders or focus outline.
+- **Mistakes are shown where they are.** Each field is checked before the question is sent; the message appears right under the field, is announced to screen readers and moves the focus to the first field to correct. Required fields carry an asterisk.
+- **Easier to fill in.** The e-mail field opens the e-mail keyboard on phones, name and e-mail tell the browser what they hold, and for a signed-in customer they are filled in by the browser from the shop's customer data, so the product page itself carries no personal data and stays safe to cache.
+- **One click, one question.** The send button shows "Sending..." and is locked once the form is sent.
+- Controls are at least 44 px high; the update clears compiled templates and the combined CSS/JS cache.
+
 ## 1.3.1
 
 ### Fixed

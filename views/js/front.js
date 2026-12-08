@@ -391,11 +391,31 @@
             return;
         }
 
-        form.addEventListener('submit', function () {
+        // Field checks (megfaqFormCheck, views/js/formcheck.js): the message goes
+        // under its field, is announced, and the focus moves to the first field.
+        var fc = window.megfaqFormCheck || null;
+
+        if (fc) {
+            fc.attach(form);
+        }
+
+        form.addEventListener('submit', function (event) {
             var button = form.querySelector('button[type="submit"]');
 
+            if (fc && !fc.validate(form)) {
+                event.preventDefault();
+                return;
+            }
             if (button) {
-                button.disabled = true;
+                // One tick later: Safari drops a submission whose submitter is
+                // disabled while the submit event runs.
+                window.setTimeout(function () {
+                    if (fc) {
+                        fc.lock(button, form.getAttribute('data-msg-sending'));
+                    } else {
+                        button.disabled = true;
+                    }
+                }, 0);
             }
         });
     }

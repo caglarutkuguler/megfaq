@@ -10,3 +10,7 @@ $_MODULE['<{megfaq}prestashop>megfaq_c877d452adfbfa6bff265b2a2b7e7f46'] = 'Entra
 $_MODULE['<{megfaq}prestashop>configure_12a521af593422cd508f7707662c9eb2'] = 'Lojas';
 $_MODULE['<{megfaq}prestashop>configure_a3948f4602c789c1560a79b65d6c192e'] = 'A entrada é mostrada em cada loja assinalada.';
 $_MODULE['<{megfaq}prestashop>configure_728f3a0ecfc8a6941545791076d8c595'] = 'Remover esta entrada das lojas desta seleção? Permanece nas outras lojas a que pertence.';
+$_MODULE['<{megfaq}prestashop>product-faq_9303c9bd4f8178680dc382adbfcd62af'] = 'Este campo é obrigatório.';
+$_MODULE['<{megfaq}prestashop>product-faq_811723481ba2a6e389327dc8ca4852ef'] = 'Introduza um endereço de e-mail válido.';
+$_MODULE['<{megfaq}prestashop>product-faq_a5626c456f39caae4c672dd10f522593'] = 'Assinale esta caixa para continuar.';
+$_MODULE['<{megfaq}prestashop>product-faq_7b0fee4d957f4ffc0ed5abdd184062b7'] = 'A enviar...';
